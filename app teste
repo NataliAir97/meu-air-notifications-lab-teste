@@ -1,0 +1,659 @@
+<!-- Cena 3: Visão Filtrada (Fundo Branco) -->
+<!DOCTYPE html>
+
+<html class="" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error-container": "#ffa8a3",
+              "tertiary-dim": "#ff68a8",
+              "on-error": "#490006",
+              "inverse-primary": "#0055d7",
+              "surface-container-lowest": "#000000",
+              "error": "#ff716c",
+              "primary": "#8eabff",
+              "secondary": "#fb87e9",
+              "primary-dim": "#196afe",
+              "on-tertiary-fixed": "#37001b",
+              "on-secondary-container": "#ffbbef",
+              "tertiary-fixed": "#ff8db8",
+              "on-primary": "#002971",
+              "secondary-fixed-dim": "#ffa7ee",
+              "surface-tint": "#8eabff",
+              "outline": "#757576",
+              "on-tertiary": "#58002f",
+              "on-tertiary-fixed-variant": "#750040",
+              "secondary-container": "#7d1576",
+              "on-surface": "#ffffff",
+              "surface-variant": "#242626",
+              "on-tertiary-container": "#410021",
+              "background": "#0d0e0f",
+              "tertiary-fixed-dim": "#ff74ac",
+              "surface-container-highest": "#242626",
+              "on-surface-variant": "#ababab",
+              "error-container": "#9f0519",
+              "surface-dim": "#0d0e0f",
+              "error-dim": "#d7383b",
+              "on-secondary": "#5d0058",
+              "tertiary": "#ff7eb1",
+              "tertiary-container": "#fd64a5",
+              "secondary-dim": "#eb7adb",
+              "surface": "#0d0e0f",
+              "outline-variant": "#474848",
+              "primary-container": "#799dff",
+              "inverse-on-surface": "#545555",
+              "secondary-fixed": "#ffbdef",
+              "on-primary-fixed-variant": "#00276c",
+              "on-secondary-fixed-variant": "#8a2381",
+              "on-primary-fixed": "#000000",
+              "surface-container": "#181a1a",
+              "on-secondary-fixed": "#63005e",
+              "surface-container-high": "#1e2020",
+              "on-primary-container": "#001e58",
+              "on-background": "#ffffff",
+              "surface-bright": "#2a2c2d",
+              "inverse-surface": "#faf9f9",
+              "primary-fixed": "#799dff",
+              "surface-container-low": "#121414",
+              "primary-fixed-dim": "#638eff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-[#FFFFFF] text-slate-900 min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-white text-slate-900 fixed top-0 w-full border-b border-slate-200 z-50">
+<div class="flex items-center justify-between px-4 h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-600">menu</span>
+<h1 class="font-inter text-lg font-bold text-slate-900 dark:text-white">Central de Notificações</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-sm">person</span>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-20 px-4 max-w-2xl mx-auto">
+<!-- Widget de Conectividade (Exactly as Scene 2) -->
+<section class="bg-slate-50 rounded-xl p-4 mb-6 flex items-center justify-between border border-slate-200">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-full border border-slate-200 shadow-sm">
+<span class="material-symbols-outlined text-[#E1306C] text-lg" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+<span class="text-xs font-semibold text-slate-700 dark:text-on-surface">Instagram conectado</span>
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+</div>
+</div>
+<div class="flex items-center gap-2 opacity-40">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-slate-100 rounded-full">
+<span class="material-symbols-outlined text-slate-600">api</span>
+<span class="text-xs font-medium text-slate-500">API Desabilitada</span>
+</div>
+</div>
+</section>
+<!-- Filter Header -->
+<div class="flex items-center justify-between mb-6">
+<div>
+<h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Publis Novas</h2>
+<p class="text-sm text-slate-500 dark:text-on-surface-variant">Campanhas aguardando sua ação</p>
+</div>
+<button class="bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                FILTRADO
+            </button>
+</div>
+<!-- Filtered List of Cards -->
+<div class="space-y-4">
+<!-- Adidas Card -->
+<div class="group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300">
+<div class="flex flex-col md:flex-row">
+<div class="relative w-full md:w-32 h-32 md:h-auto overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Modern sports sneakers with three stripes on a minimalistic urban background with professional studio lighting and clean composition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpHiKVje-qnF37wlgqw0gqMkcgrsqBJS3dLiwK4J5xhoSIrjrsTX5v4qJ5JpVM4FiIPo-Lk6_pcRj2Z-TWMU_LmPSQJZ_0NePP9e9MWAk0lPryYOq5L4tmGPnGzPQD57hchbzEH49WYE4cdn0Th3EhHZJ1RaYfsFphDrcgbSplZfjDYvLl1mXP45vVjICFzAhUnKyJrMJONeoYbZ3ld_etZQncXfkjvCGzBKobENa781VXVmUK-Wjvz9BeYDXBJycirHXcj--5p32s"/>
+<div class="absolute top-2 left-2 bg-white/90 dark:bg-black/80 backdrop-blur-sm p-1 rounded-lg">
+<img alt="Adidas Logo" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC443B6ntUyAZxB1Gg-lKPHAZ3_1FUBq3lZpFnTyS_C_O36zapdfXXR0H6woYEod7pq1MCEYWQrzNwreB0h4zgf1jyPmAzNxXr_eoVmklB1LBedpT9Ho20rH29_NMWgn_HniGayHJtjrS-9Kp5QvdZiDuW37nOkzAN-pwF53af7B7_hkYlPRcMJ-eKhAZgok4wthghRzgh56ebScAsNO0uuLaOsqnV4TMmYue2imcU6bDPMbAasZKczZ59ZmiNAdA-H8SjtsVM31oIE"/>
+</div>
+</div>
+<div class="p-4 flex-1">
+<div class="flex justify-between items-start mb-2">
+<div>
+<span class="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">Esportes &amp; Lifestyle</span>
+<h3 class="text-lg font-bold text-slate-900">Adidas: Ultraboost 2024</h3>
+</div>
+<span class="bg-tertiary-container/20 text-tertiary px-2 py-0.5 rounded text-[10px] font-bold">NOVA</span>
+</div>
+<p class="text-sm text-slate-600 line-clamp-2 mb-4">Criação de conteúdo focado em performance urbana e conforto para o novo lançamento global.</p>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white dark:border-surface-container bg-slate-200 overflow-hidden">
+<img alt="Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEv_irBYM_IkCQUBBD9m2mBGjzUsnQKbDmpBlx4AgHHuDJ_vnExR5PNGDU8Rk_leggrCDWJjYJJPUdmfVSGL5H20r8EtxRUOGgBRj8uMXiI76cg98GuoZZTttw5v24T9_BPynGGbTVAjWjs7phjQarVXUb1ReGEcYQjg5JLiJIjhphdUvMDnSWEvpYIbPmt7-0KRprfAOK_6eHTBWEijmm3aLcFE5ZIOnRcIoayLyKqm4reAb1CXaBuEhu3t-bj-1f_S2c1-ucWG6n"/>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-white dark:border-surface-container bg-slate-200 overflow-hidden">
+<img alt="Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNvY0GhvxjQJ1tVUUnurAN9An_hCSIZ82n5GbrBrx1MlyOA4EA9uIRJnjywEQ-7_GG-sPb53mwYgrCyvjtyXjILMq092DRuMijKLeb0_RzYNwbojcAj7KVpFDqF8zXPaYYt10KQxCfWFLJsIop-6EadRVvaJhl3IVNr8f9ATfuYfVHVP4YQYAnTkDD6XIU1XKsuZjFe4mDkmNd3ZruB8lPDgXTGghy4jiohYO8cNOhZB5WSREqYDDTZzd5TvDMJiw8JIhOM5W_dCzv"/>
+</div>
+<div class="flex items-center justify-center w-6 h-6 rounded-full border-2 border-white dark:border-surface-container bg-blue-100 dark:bg-blue-900 text-[8px] font-bold text-blue-600">
+                                    +12
+                                </div>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-xs font-bold hover:bg-primary-dim transition-colors">Ver Briefing</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Samsung Card -->
+<div class="group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300">
+<div class="flex flex-col md:flex-row">
+<div class="relative w-full md:w-32 h-32 md:h-auto overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Sleek modern smartphone with vibrant screen on a reflective glass surface with neon blue atmospheric lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBSJdDMDs1_3idcffqwzF_wan7bTK19ugmuxMgIIDWk3lagX2RsiW07bFcUqq5da8CiO0FegjV7xAe3JRSDquJ5C-GJcO_4sgORS5eM1AIscakh-A7Ii7T8usanOnaHh3JQEJEJ3kfQtPNON_im8i23egn3avuMYFfkb7RzNydN822ETM-d40IqGELB4QYs5FG2gdNztHrECP6Vu07hGZ-ZN8ON9O90VAgb1k9TbLS8dYBdVFMr8rfuZzlBC1KLP7Oh52wrIdSMXR4"/>
+<div class="absolute top-2 left-2 bg-white/90 dark:bg-black/80 backdrop-blur-sm p-1 rounded-lg">
+<img alt="Samsung Logo" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbaHvMWsc5hrmbXHG9C9bONqX77xcCJM8lXygzFVgaqBmueEaIXGo9fUB6EkU1DrNdXqNxBmDTeqaUIu77o2oFiZKpLAtnGNmEhfKQF2cs3CeN8rcGBdm3m61RAhNxAjbPHH7ozG2m6dcJx_1zeMLMyXvJmarW02Tx0ic3M7ztz3L0e-IoJEItgygoZwd1wvr-Xdi08n3uGkeHI3RHEgPgrIiv-jfT16pERCcBBsen3IreJO1g-E5yDwD7yuabORXA4N_ars_53XUu"/>
+</div>
+</div>
+<div class="p-4 flex-1">
+<div class="flex justify-between items-start mb-2">
+<div>
+<span class="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">Tech &amp; Inovação</span>
+<h3 class="text-lg font-bold text-slate-900">Samsung: Galaxy Ecosystem</h3>
+</div>
+<span class="bg-tertiary-container/20 text-tertiary px-2 py-0.5 rounded text-[10px] font-bold">NOVA</span>
+</div>
+<p class="text-sm text-slate-600 line-clamp-2 mb-4">Demonstração da integração entre dispositivos: smartphone, tablet e watch em rotina criativa.</p>
+<div class="flex items-center justify-between">
+<div class="flex gap-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-slate-400">calendar_today</span>
+<span class="text-[10px] text-slate-400">15 dias</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-slate-400">payments</span>
+<span class="text-[10px] text-slate-400">Premium</span>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-xs font-bold hover:bg-primary-dim transition-colors">Aceitar Publi</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Starbucks Card -->
+<div class="group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300">
+<div class="flex flex-col md:flex-row">
+<div class="relative w-full md:w-32 h-32 md:h-auto overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Coffee cup with white foam in a cozy cafe setting with warm wood textures and soft natural morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPTSSxahRXVh0QaR5mp9h7_4mc68SqeBeEzVKmtwx_CGm4p8IhGk5OVyMxDYXFKtxh2lUjsC0Psuw_2Q-r9zxb15kc0VXXUDuRzleX-x0SaGWXAGDbgu-CYsp5RLm4HoVOHhhGyLz1nPfK7r5IIO6H5hb8MS3Uk_9op4-svdUa0YAvrnyQkjat2k9xRS3w1NEVWFQkQw3aE9nGJmfYdTIRgFd9edy3p6jHPtVldX9AIfnysShhValWMLoY7ZZVG44UtqYHl2XBREH9"/>
+<div class="absolute top-2 left-2 bg-white/90 dark:bg-black/80 backdrop-blur-sm p-1 rounded-lg">
+<img alt="Starbucks Logo" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl1erOHfj1da0hHy0R8nHyhG14hIS9sbzJbhGkoNCFH2LEgK6MzVDVvU9TPQ7I16zkhLNwZLO1mZYR_1U1aUoQwGOTQKPVqavokNg--8G8aqSiTALOCjPh7BJ6zY_FjqDU2t6SxG_fWxuv7YPUXv9wTQHUhAWs5dbrNXtgDbEmvB9MOXdVq9PHnNZg6Q1SRs3hr6JvySU21CiHiB9WAA-fqxVkfoduppnP023Fl8ALHKtBuZZrJ6NlwnTxZBMpHy-GqHdaqhcGSr5R"/>
+</div>
+</div>
+<div class="p-4 flex-1">
+<div class="flex justify-between items-start mb-2">
+<div>
+<span class="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">Alimentos &amp; Bebidas</span>
+<h3 class="text-lg font-bold text-slate-900">Starbucks: Morning Ritual</h3>
+</div>
+<span class="bg-tertiary-container/20 text-tertiary px-2 py-0.5 rounded text-[10px] font-bold">NOVA</span>
+</div>
+<p class="text-sm text-slate-600 line-clamp-2 mb-4">Fotos de lifestyle matinal destacando a experiência de começar o dia com o café perfeito.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-base">location_on</span>
+<span class="text-[10px] text-slate-500 font-medium">São Paulo, Brasil</span>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-xs font-bold hover:bg-primary-dim transition-colors">Detalhes</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 transition-transform duration-150 active:scale-95 cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-inter text-[10px] font-medium">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 transition-transform duration-150 active:scale-95 cursor-pointer">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-inter text-[10px] font-medium">Analytics</span>
+</div>
+<!-- Active Tab: Campaigns -->
+<div class="flex flex-col items-center justify-center text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-xl px-3 py-1 transition-transform duration-150 active:scale-95 cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">campaign</span>
+<span class="font-inter text-[10px] font-medium">Campaigns</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 transition-transform duration-150 active:scale-95 cursor-pointer">
+<span class="material-symbols-outlined">person</span>
+<span class="font-inter text-[10px] font-medium">Profile</span>
+</div>
+</nav>
+</body></html>
+
+<!-- Cena 2: Dashboard (Light Theme) -->
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error-container": "#ffa8a3",
+              "tertiary-dim": "#ff68a8",
+              "on-error": "#490006",
+              "inverse-primary": "#0055d7",
+              "surface-container-lowest": "#000000",
+              "error": "#ff716c",
+              "primary": "#8eabff",
+              "secondary": "#fb87e9",
+              "primary-dim": "#196afe",
+              "on-tertiary-fixed": "#37001b",
+              "on-secondary-container": "#ffbbef",
+              "tertiary-fixed": "#ff8db8",
+              "on-primary": "#002971",
+              "secondary-fixed-dim": "#ffa7ee",
+              "surface-tint": "#8eabff",
+              "outline": "#757576",
+              "on-tertiary": "#58002f",
+              "on-tertiary-fixed-variant": "#750040",
+              "secondary-container": "#7d1576",
+              "on-surface": "#ffffff",
+              "surface-variant": "#242626",
+              "on-tertiary-container": "#410021",
+              "background": "#0d0e0f",
+              "tertiary-fixed-dim": "#ff74ac",
+              "surface-container-highest": "#242626",
+              "on-surface-variant": "#ababab",
+              "error-container": "#9f0519",
+              "surface-dim": "#0d0e0f",
+              "error-dim": "#d7383b",
+              "on-secondary": "#5d0058",
+              "tertiary": "#ff7eb1",
+              "tertiary-container": "#fd64a5",
+              "secondary-dim": "#eb7adb",
+              "surface": "#0d0e0f",
+              "outline-variant": "#474848",
+              "primary-container": "#799dff",
+              "inverse-on-surface": "#545555",
+              "secondary-fixed": "#ffbdef",
+              "on-primary-fixed-variant": "#00276c",
+              "on-secondary-fixed-variant": "#8a2381",
+              "on-primary-fixed": "#000000",
+              "surface-container": "#181a1a",
+              "on-secondary-fixed": "#63005e",
+              "surface-container-high": "#1e2020",
+              "on-primary-container": "#001e58",
+              "on-background": "#ffffff",
+              "surface-bright": "#2a2c2d",
+              "inverse-surface": "#faf9f9",
+              "primary-fixed": "#799dff",
+              "surface-container-low": "#121414",
+              "primary-fixed-dim": "#638eff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .donut-segment {
+            transition: stroke-dashoffset 0.3s ease;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-white font-body text-slate-900 min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-white flex items-center justify-between px-4 h-16 w-full border-b border-slate-100 z-50">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-slate-500 mr-4">menu</span>
+</div>
+<h1 class="font-inter text-lg font-bold text-slate-900">Central de Notificações</h1>
+<div class="w-6"></div> <!-- Spacer for centering -->
+</header>
+<main class="pt-20 pb-28 px-4 max-w-md mx-auto">
+<!-- Connectivity Widget -->
+<section class="mb-6">
+<div class="bg-slate-50 rounded-xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-600 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+</div>
+<div>
+<p class="text-xs font-label text-slate-500 uppercase tracking-wider">Status da API</p>
+<div class="flex items-center gap-2">
+<p class="font-bold text-slate-900">Instagram: <span class="text-emerald-500">conectado</span></p>
+</div>
+</div>
+</div>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-slate-400 hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined" data-icon="link_off">link_off</span>
+</button>
+</div>
+</section>
+<!-- Donut Chart Section -->
+<section class="mb-8 bg-white rounded-2xl p-6 shadow-sm border border-slate-50">
+<h2 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-6">Visão Geral de Engajamento</h2>
+<div class="relative flex justify-center items-center mb-8">
+<svg class="w-48 h-48 transform -rotate-90" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#f1f5f9" stroke-width="3.5"></circle>
+<!-- Feedbacks -->
+<circle class="donut-segment" cx="18" cy="18" fill="transparent" r="15.915" stroke="#1769fd" stroke-dasharray="35 65" stroke-dashoffset="0" stroke-width="3.5"></circle>
+<!-- Comissões -->
+<circle class="donut-segment" cx="18" cy="18" fill="transparent" r="15.915" stroke="#8e2785" stroke-dasharray="25 75" stroke-dashoffset="-35" stroke-width="3.5"></circle>
+<!-- Trends -->
+<circle class="donut-segment" cx="18" cy="18" fill="transparent" r="15.915" stroke="#ff66a7" stroke-dasharray="20 80" stroke-dashoffset="-60" stroke-width="3.5"></circle>
+<!-- Publis -->
+<circle class="donut-segment" cx="18" cy="18" fill="transparent" r="15.915" stroke="#fbbf24" stroke-dasharray="20 80" stroke-dashoffset="-80" stroke-width="3.5"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-3xl font-black text-slate-900">92%</span>
+<span class="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Atividade</span>
+</div>
+</div>
+<!-- Legend Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-[#1769fd]"></div>
+<span class="text-xs font-medium text-slate-600">Feedbacks</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-[#8e2785]"></div>
+<span class="text-xs font-medium text-slate-600">Comissões</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-[#ff66a7]"></div>
+<span class="text-xs font-medium text-slate-600">Trends</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-yellow-400"></div>
+<span class="text-xs font-medium text-slate-600">Publis Novas</span>
+</div>
+</div>
+</section>
+<!-- Notifications List -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-bold text-slate-900 text-lg">Notificações Recentes</h2>
+<button class="text-primary text-sm font-bold">Ver todas</button>
+</div>
+<div class="space-y-3">
+<!-- Card 1 -->
+<div class="bg-slate-50 p-4 rounded-xl flex items-center gap-4 active:scale-95 transition-transform">
+<div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined" data-icon="reviews" style="font-variation-settings: 'FILL' 1;">reviews</span>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-sm text-slate-900">feedback de afiliado para nike</h3>
+<p class="text-xs text-slate-500">Há 5 minutos</p>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+<!-- Card 2 -->
+<div class="bg-slate-50 p-4 rounded-xl flex items-center gap-4 active:scale-95 transition-transform">
+<div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-sm text-slate-900">saldo disponivel de afiliados</h3>
+<p class="text-xs text-slate-500">Há 2 horas</p>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+<!-- Card 3 -->
+<div class="bg-slate-50 p-4 rounded-xl flex items-center gap-4 active:scale-95 transition-transform">
+<div class="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center text-pink-600">
+<span class="material-symbols-outlined" data-icon="campaign" style="font-variation-settings: 'FILL' 1;">campaign</span>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-sm text-slate-900">publi nova da adidas</h3>
+<p class="text-xs text-slate-500">Há 4 horas</p>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-white/80 backdrop-blur-md border-t border-slate-100 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] rounded-t-2xl">
+<div class="flex flex-col items-center justify-center text-blue-600 bg-blue-50 rounded-xl px-3 py-1 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-inter text-[10px] font-medium">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 hover:text-blue-500 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-inter text-[10px] font-medium">Analytics</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 hover:text-blue-500 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+<span class="font-inter text-[10px] font-medium">Campaigns</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 hover:text-blue-500 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-inter text-[10px] font-medium">Profile</span>
+</div>
+</nav>
+</body></html>
+
+<!-- Cena 1: Push (Light Theme) -->
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error-container": "#ffa8a3",
+              "tertiary-dim": "#ff68a8",
+              "on-error": "#490006",
+              "inverse-primary": "#0055d7",
+              "surface-container-lowest": "#000000",
+              "error": "#ff716c",
+              "primary": "#8eabff",
+              "secondary": "#fb87e9",
+              "primary-dim": "#196afe",
+              "on-tertiary-fixed": "#37001b",
+              "on-secondary-container": "#ffbbef",
+              "tertiary-fixed": "#ff8db8",
+              "on-primary": "#002971",
+              "secondary-fixed-dim": "#ffa7ee",
+              "surface-tint": "#8eabff",
+              "outline": "#757576",
+              "on-tertiary": "#58002f",
+              "on-tertiary-fixed-variant": "#750040",
+              "secondary-container": "#7d1576",
+              "on-surface": "#ffffff",
+              "surface-variant": "#242626",
+              "on-tertiary-container": "#410021",
+              "background": "#0d0e0f",
+              "tertiary-fixed-dim": "#ff74ac",
+              "surface-container-highest": "#242626",
+              "on-surface-variant": "#ababab",
+              "error-container": "#9f0519",
+              "surface-dim": "#0d0e0f",
+              "error-dim": "#d7383b",
+              "on-secondary": "#5d0058",
+              "tertiary": "#ff7eb1",
+              "tertiary-container": "#fd64a5",
+              "secondary-dim": "#eb7adb",
+              "surface": "#0d0e0f",
+              "outline-variant": "#474848",
+              "primary-container": "#799dff",
+              "inverse-on-surface": "#545555",
+              "secondary-fixed": "#ffbdef",
+              "on-primary-fixed-variant": "#00276c",
+              "on-secondary-fixed-variant": "#8a2381",
+              "on-primary-fixed": "#000000",
+              "surface-container": "#181a1a",
+              "on-secondary-fixed": "#63005e",
+              "surface-container-high": "#1e2020",
+              "on-primary-container": "#001e58",
+              "on-background": "#ffffff",
+              "surface-bright": "#2a2c2d",
+              "inverse-surface": "#faf9f9",
+              "primary-fixed": "#799dff",
+              "surface-container-low": "#121414",
+              "primary-fixed-dim": "#638eff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .lock-screen-gradient {
+            background: radial-gradient(circle at top right, #ffffff 0%, #f8fafc 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body bg-background text-on-background antialiased overflow-hidden">
+<!-- Mobile Lock Screen Container -->
+<div class="relative w-full h-screen flex flex-col items-center justify-start lock-screen-gradient p-6">
+<!-- Status Bar Mimic -->
+<div class="w-full max-w-md flex justify-between items-center mb-16 text-slate-900 px-4">
+<span class="text-sm font-semibold">10:45</span>
+<div class="flex gap-1.5 items-center">
+<span class="material-symbols-outlined text-base" data-icon="signal_cellular_4_bar">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-base" data-icon="wifi">wifi</span>
+<span class="material-symbols-outlined text-base" data-icon="battery_full">battery_full</span>
+</div>
+</div>
+<!-- Lock Screen Clock -->
+<div class="text-center mb-12">
+<h1 class="text-7xl font-light text-slate-800 tracking-tight">10:45</h1>
+<p class="text-slate-500 font-medium mt-1">Segunda-feira, 23 de Outubro</p>
+</div>
+<!-- Notification Container -->
+<div class="w-full max-w-md animate-in fade-in slide-in-from-bottom-8 duration-700">
+<!-- Push Notification Card -->
+<div class="bg-white/90 backdrop-blur-xl rounded-3xl p-4 shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col gap-3">
+<!-- App Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" data-icon="handshake" style="font-variation-settings: 'FILL' 1;">handshake</span>
+</div>
+<span class="text-xs font-bold text-slate-800 tracking-wide">ONESIGNAL • AFILIADOS</span>
+</div>
+<span class="text-[10px] text-slate-400 font-medium uppercase">Agora</span>
+</div>
+<!-- Notification Content -->
+<div class="flex flex-col gap-1">
+<h2 class="text-sm font-bold text-slate-900">Comissão Disponível!</h2>
+<p class="text-sm text-slate-600 leading-snug">
+                        Sua comissão de <span class="text-blue-600 font-bold">R$ 500,00</span> já está disponível, solicite o saque!
+                    </p>
+</div>
+</div>
+</div>
+<!-- Bottom Controls -->
+<div class="absolute bottom-12 w-full max-w-md flex justify-between px-10">
+<div class="w-12 h-12 bg-white/40 backdrop-blur-md rounded-full flex items-center justify-center border border-white/50 text-slate-800">
+<span class="material-symbols-outlined" data-icon="flashlight_on">flashlight_on</span>
+</div>
+<div class="w-12 h-12 bg-white/40 backdrop-blur-md rounded-full flex items-center justify-center border border-white/50 text-slate-800">
+<span class="material-symbols-outlined" data-icon="photo_camera">photo_camera</span>
+</div>
+</div>
+<!-- Home Indicator -->
+<div class="absolute bottom-2 w-32 h-1.5 bg-slate-300 rounded-full"></div>
+</div>
+<!-- UI Context Layer: Hidden shell logic (Appears when unlocked) -->
+<div class="hidden">
+<header class="bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800 fixed top-0 w-full flex items-center justify-between px-4 h-16 w-full z-40 transition-colors duration-200">
+<span class="material-symbols-outlined text-slate-500" data-icon="menu">menu</span>
+<h1 class="font-inter text-lg font-bold text-blue-600 dark:text-blue-400">Central de Notificações</h1>
+<div class="w-6 h-6"></div>
+</header>
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col items-center justify-center text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-xl px-3 py-1 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-inter text-[10px] font-medium">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-blue-500 dark:hover:text-blue-300 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-inter text-[10px] font-medium">Analytics</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-blue-500 dark:hover:text-blue-300 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+<span class="font-inter text-[10px] font-medium">Campaigns</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-blue-500 dark:hover:text-blue-300 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-inter text-[10px] font-medium">Profile</span>
+</div>
+</nav>
+</div>
+</body></html>
